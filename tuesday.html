@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hetly · Tuesday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tuesday.css">
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-tpl">
+<div class="hx h1 {{ themeClass }}" style="background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; position: relative">
+
+<!-- NAV -->
+<sc-if value="{{ anyOpen }}" hint-placeholder-val="{{ false }}"><div class="scrim" onClick="{{ closeMenu }}"></div></sc-if>
+<div style="background: var(--bg); position: relative; z-index: 30">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 8px; padding: 16px 40px; max-width: 1440px; margin: 0 auto">
+<a href="index.html" class="hd" aria-label="Hetly home" style="font-weight: 800; font-size: 32px; letter-spacing: -0.04em; line-height: 1; margin-right: 20px">hetly<span style="color: var(--dot)">.</span></a>
+<nav aria-label="Main" style="display: flex; align-items: center; gap: 2px">
+<a href="explore.html" class="nv" aria-expanded="{{ exploreOpen }}" onMouseEnter="{{ openExplore }}" style="{{ exploreStyle }}">Explore<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{ caretStyle }}"><path d="M6 9l6 6 6-6"></path></svg></a>
+<a href="index.html" class="nv">Pricing</a>
+<span aria-hidden="true" style="width: 1.5px; height: 22px; margin: 0 10px; background: var(--ln)"></span>
+<span style="position: relative; display: inline-flex">
+<a href="tuesday.html" class="nv hd" aria-expanded="{{ tuesdayOpen }}" onMouseEnter="{{ openTuesday }}" style="{{ tuesdayStyle }}"><span style="font-weight: 800; font-size: 19px; letter-spacing: -0.03em">Tuesday<span style="color: var(--dot)">.</span></span></a>
+<sc-if value="{{ tuesdayOpen }}" hint-placeholder-val="{{ false }}">
+<div class="drop" style="position: absolute; z-index: 40; top: 58px; left: -8px; width: 400px; padding: 12px; border-radius: 24px; background: var(--card); border: 1.5px solid var(--ink); box-shadow: 0 30px 60px -28px rgba(16,26,58,.55)">
+<div style="position: relative; border-radius: 16px; overflow: hidden; background: var(--bg); border: 1.5px solid var(--ink)">
+<img src="assets/a62ad751ee7359b700368aa101cf1632.jpg" alt="" style="width: 100%; height: 150px; display: block; object-fit: cover; object-position: 50% 30%">
+<div style="padding: 14px 16px 16px">
+<div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mut); font-weight: 600">Latest from Tuesday</div>
+<div style="margin-top: 8px; font-family: Georgia, 'Times New Roman', serif; font-size: 22px; line-height: 1.18">How a studio of one gets paid on time</div>
+<div style="margin-top: 12px; display: flex; align-items: center; justify-content: space-between"><a href="tuesday.html" style="font-weight: 600; font-size: 14px; text-decoration: underline; text-underline-offset: 4px">Read the issue →</a><span style="font-size: 12px; color: var(--mut)">Example story</span></div>
+</div>
+</div>
+<div style="margin: 14px 6px 4px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span class="hd" style="font-weight: 700; font-size: 15px; letter-spacing: -0.01em">It's always Tuesday.</span>
+<a href="tuesday.html" style="font-size: 14px; font-weight: 600; color: var(--mut)">All issues →</a>
+</div>
+</div>
+</sc-if>
+</span>
+</nav>
+<div style="flex: 1 1 200px; display: flex; justify-content: center; min-width: 180px; padding: 0 12px">
+<label style="display: flex; align-items: center; gap: 10px; width: 100%; max-width: 380px; min-height: 46px; padding: 0 18px; border-radius: 999px; background: var(--card); border: 1.5px solid var(--ink)">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--mut)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input type="search" aria-label="Search Hetly" placeholder="Search courses, tools &amp; more" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: 400 15px Inter, system-ui, sans-serif">
+</label>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<button type="button" aria-label="Open Hetly AI" aria-haspopup="dialog" onClick="{{ openAI }}" style="width: 46px; height: 46px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--lilac); display: grid; place-items: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="var(--ink)" aria-hidden="true"><path d="M12 2.5c.7 5 2.5 6.8 7.5 7.5-5 .7-6.8 2.5-7.5 7.5-.7-5-2.5-6.8-7.5-7.5 5-.7 6.8-2.5 7.5-7.5z"></path></svg></button>
+<button type="button" aria-label="{{ themeLabel }}" onClick="{{ toggleTheme }}" style="width: 46px; height: 46px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--card); display: grid; place-items: center; cursor: pointer">
+<sc-if value="{{ isLight }}" hint-placeholder-val="{{ true }}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></sc-if>
+<sc-if value="{{ isDark }}" hint-placeholder-val="{{ false }}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path></svg></sc-if>
+</button>
+<a href="#" style="font-size: 16px; font-weight: 500; padding: 0 8px">Sign in</a>
+<a href="#" class="btn" style="background: var(--bb); color: var(--bt); border: 1.5px solid var(--ink)">Get started</a>
+</div>
+</header>
+<sc-if value="{{ exploreOpen }}" hint-placeholder-val="{{ false }}">
+<div class="drop" role="region" aria-label="Explore menu" style="position: absolute; top: calc(100% + 2px); left: 0; right: 0; width: min(1180px, calc(100% - 80px)); margin: 0 auto; border-radius: 32px; background: var(--card); border: 1.5px solid var(--ink); box-shadow: 0 40px 80px -40px rgba(16,26,58,.55); overflow: hidden">
+<div class="mg">
+<div>
+<div style="display:flex;align-items:flex-start;gap:16px;padding:0 12px 14px;min-height:68px;margin-bottom:6px;border-bottom:1.5px solid var(--ln)">
+<span class="tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18v11H3z M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2 M3 13h18"></path></svg></span>
+<div><div class="hd" style="font-weight:800;font-size:24px;letter-spacing:-0.03em;line-height:1.1">Work</div><div style="margin-top:4px;font-size:14.5px;line-height:1.4;color:var(--mut)">The work behind the work.</div></div></div>
+<a href="#" class="mi"><span style="display:inline-flex;align-items:center;gap:10px">Showcase your expertise</span><span class="go" aria-hidden="true">→</span></a>
+<a href="#" class="mi"><span style="display:inline-flex;align-items:center;gap:10px">Manage clients</span><span class="go" aria-hidden="true">→</span></a>
+<a href="#" class="mi"><span style="display:inline-flex;align-items:center;gap:10px">Plan projects</span><span class="go" aria-hidden="true">→</span></a>
+<a href="#" class="mi"><span style="display:inline-flex;align-items:center;gap:10px">Get paid</span><span class="go" aria-hidden="true">→</span></a>
+<a href="#" class="mi"><span style="display:inline-flex;align-items:center;gap:10px">Train your team</span><span class="go" aria-hidden="true">→</span></a>
+<a href="#" style="display:inline-flex;margin:12px 0 0 12px;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px">See all features →</a>
+</div>
+<div>
+<div style="display:flex;align-items:flex-start;gap:16px;padding:0 12px 14px;min-height:68px;margin-bottom:6px;border-bottom:1.5px solid var(--ln)">
+<span class="tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z M12 6.5v13"></path></svg></span>
+<div><div class="hd" style="font-weight:800;font-size:24px;letter-spacing:-0.03em;line-height:1.1">Learn</div><div style="margin-top:4px;font-size:14.5px;line-height:1.4;color:var(--mut)">Build on what you know.</div></div></div>
+<a href="#" class="mi"><span style="display:inline-flex;align-items:center;gap:10px">Free courses</span><span class="go" aria-hidden="true">→</span></a>
+<a href="#" class="mi"><span style="display:inline-flex;align-items:center;gap:10px">Skills assessments</span><span class="go" aria-hidden="true">→</span></a>
+<a href="#" class="mi"><span style="display:inline-flex;align-items:center;gap:10px">Articles &amp; guides</span><span class="go" aria-hidden="true">→</span></a>
+<a href="#" class="mi"><span style="display:inline-flex;align-items:center;gap:10px">Accelerators</span><span class="go" aria-hidden="true">→</span></a>
+<a href="explore.html" style="display:inline-flex;margin:12px 0 0 12px;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px">Explore learning →</a>
+</div>
+<div>
+<div style="display:flex;align-items:flex-start;gap:16px;padding:0 12px 14px;min-height:68px;margin-bottom:6px;border-bottom:1.5px solid var(--ln)">
+<span class="tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20 M10 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z M20 20v-1.2a3.2 3.2 0 0 0-2.4-3.1 M15.6 4.7a3.5 3.5 0 0 1 0 6.6"></path></svg></span>
+<div><div class="hd" style="font-weight:800;font-size:24px;letter-spacing:-0.03em;line-height:1.1">Grow</div><div style="margin-top:4px;font-size:14.5px;line-height:1.4;color:var(--mut)">Create new opportunities.</div></div></div>
+<a href="#" class="mi"><span style="display:inline-flex;align-items:center;gap:10px">Become an Expert</span><span class="go" aria-hidden="true">→</span></a>
+<a href="#" class="mi"><span style="display:inline-flex;align-items:center;gap:10px">Find an Expert</span><span class="go" aria-hidden="true">→</span></a>
+<a href="#" class="mi"><span style="display:inline-flex;align-items:center;gap:10px">Become a Partner</span><span class="go" aria-hidden="true">→</span></a>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 36px 16px; background: var(--bg); border-top: 1.5px solid var(--ink)"><div class="hd" style="font-weight: 800; font-size: 22px; letter-spacing: -0.03em; line-height: 1; margin-right: 12px">We're for</div><sc-for list="{{ pills }}" as="pill" hint-placeholder-count="4"><a href="#" class="pl">{{ pill.name }}</a></sc-for><a href="#" style="margin-left: 6px; font-weight: 600; font-size: 15px; text-decoration: underline; text-underline-offset: 4px">View all solutions →</a></div>
+</div>
+</sc-if>
+</div>
+
+<!-- TUESDAY MASTHEAD -->
+<section class="tr-mast" aria-labelledby="tr-h">
+<div class="tr-in">
+<div class="tr-issue"><span>Last published · Monday, December 21, 2026</span><span>It’s always Tuesday. Even when it isn’t.</span></div>
+<h1 id="tr-h" class="hd tr-word">Tuesday<span style="color: var(--dot)">.</span></h1>
+<div class="tr-sub"><p class="tr-tag">Ideas and insights for people who know their stuff.</p><a href="#tr-news" class="tr-subl">Get it in your inbox <span aria-hidden="true">→</span></a></div>
+<div class="tr-chips" role="group" aria-label="Sections"><sc-for list="{{ tChips }}" as="c" hint-placeholder-count="8"><button type="button" class="tr-chip" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}">{{ c.t }}</button></sc-for></div>
+</div>
+</section>
+
+<!-- COVER STORY -->
+<section class="tr-sec tr-cover sh" style="z-index: 2" aria-labelledby="tr-cv-h">
+<div class="tr-in">
+<button type="button" class="tr-cv" onClick="{{ cover.open }}">
+<span class="tr-cvimg"><img src="{{ cover.img }}" alt=""><span class="tr-cvk">Cover story</span></span>
+<span class="tr-cvtx">
+<span class="tr-kick">{{ cover.cat }} · {{ cover.type }}</span>
+<span id="tr-cv-h" class="tr-serif tr-cvt">{{ cover.title }}</span>
+<span class="tr-dek">{{ cover.dek }}</span>
+<span class="tr-by"><span class="tr-av" aria-hidden="true">{{ cover.ini }}</span><span><b>{{ cover.author }}</b> · {{ cover.min }} min read</span></span>
+<span class="tr-read">Read the story <span aria-hidden="true">→</span></span>
+</span>
+</button>
+</div>
+</section>
+
+<!-- ALSO THIS WEEK -->
+<section class="tr-sec tr-also sh" style="z-index: 3" aria-labelledby="tr-al-h">
+<div class="tr-in">
+<div class="tr-head"><h2 id="tr-al-h" class="hd tr-h2">Also this week<span style="color: var(--dot)">.</span></h2><p class="tr-hp">Short, useful and worth your coffee.</p></div>
+<div class="tr-g3">
+<sc-for list="{{ also }}" as="s" hint-placeholder-count="3"><button type="button" class="tr-card" onClick="{{ s.open }}"><span class="{{ s.ac }}" style="{{ s.pal }}" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i></span><span class="tr-kick">{{ s.cat }} · {{ s.type }}</span><span class="tr-serif tr-ct">{{ s.title }}</span><span class="tr-cd">{{ s.dek }}</span><span class="tr-by"><span class="tr-av" aria-hidden="true">{{ s.ini }}</span><span><b>{{ s.author }}</b> · {{ s.min }} min read</span></span></button></sc-for>
+</div>
+</div>
+</section>
+
+<!-- PERSPECTIVE -->
+<section class="tr-persp sh" style="z-index: 4" aria-labelledby="tr-pp-h">
+<div class="tr-in tr-ppin">
+<div class="tr-ppart" aria-hidden="true"><i></i><i></i><i></i></div>
+<div>
+<span class="tr-ppk">Expert perspective</span>
+<h2 id="tr-pp-h" class="tr-serif tr-ppt">{{ persp.title }}</h2>
+<p class="tr-ppd">{{ persp.dek }}</p>
+<div class="tr-ppf"><span class="tr-by"><span class="tr-av" aria-hidden="true">{{ persp.ini }}</span><span><b>{{ persp.author }}</b> · {{ persp.min }} min read</span></span><button type="button" class="btn tr-ppb" onClick="{{ persp.open }}">Read the perspective <span aria-hidden="true">→</span></button></div>
+<p class="tr-ppn">Perspectives reflect the individual views and experiences of their authors.</p>
+</div>
+</div>
+</section>
+
+<!-- GUIDES -->
+<section class="tr-sec tr-guides sh" style="z-index: 5" aria-labelledby="tr-gd-h">
+<div class="tr-in">
+<div class="tr-head"><div><p class="tr-k">Long reads worth saving</p><h2 id="tr-gd-h" class="hd tr-h2">The guides<span style="color: var(--dot)">.</span></h2></div><p class="tr-hp">Step-by-step guides worth saving.</p></div>
+<ol class="tr-gl">
+<sc-for list="{{ guides }}" as="g" hint-placeholder-count="3"><li><button type="button" class="tr-gi" onClick="{{ g.open }}"><span class="hd tr-gn">{{ g.n }}</span><span class="tr-gtx"><span class="tr-kick">{{ g.cat }} · Guide · {{ g.min }} min read</span><span class="tr-serif tr-gt">{{ g.title }}</span><span class="tr-cd">{{ g.dek }}</span></span><span class="tr-go" aria-hidden="true">→</span></button></li></sc-for>
+</ol>
+</div>
+</section>
+
+<!-- LATEST -->
+<section id="tr-latest" class="tr-sec tr-latest sh" style="z-index: 6" aria-labelledby="tr-lt-h">
+<div class="tr-in">
+<div class="tr-head"><div><p class="tr-k">Every story</p><h2 id="tr-lt-h" class="hd tr-h2">Latest<span style="color: var(--dot)">.</span></h2></div><p class="tr-hp" aria-live="polite">{{ tCount }}</p></div>
+<div class="tr-chips" role="group" aria-label="Sections"><sc-for list="{{ tChips }}" as="c" hint-placeholder-count="8"><button type="button" class="tr-chip" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}">{{ c.t }}</button></sc-for></div>
+<div class="tr-g3 tr-lg">
+<sc-for list="{{ latest }}" as="s" hint-placeholder-count="6"><button type="button" class="tr-card" onClick="{{ s.open }}"><span class="{{ s.ac }}" style="{{ s.pal }}" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i></span><span class="tr-kick">{{ s.cat }} · {{ s.type }}</span><span class="tr-serif tr-ct">{{ s.title }}</span><span class="tr-cd">{{ s.dek }}</span><span class="tr-by"><span class="tr-av" aria-hidden="true">{{ s.ini }}</span><span><b>{{ s.author }}</b> · {{ s.min }} min read</span></span></button></sc-for>
+</div>
+<div class="tr-more"><sc-if value="{{ tHasMore }}" hint-placeholder-val="{{ true }}"><button type="button" class="exx-more" onClick="{{ tMoreTog }}">{{ tMoreL }}</button></sc-if></div>
+<p class="tr-note">Example stories, authors and read times, drafted in Blog Studio.</p>
+</div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="tr-news" class="tr-news sh" style="z-index: 7" aria-labelledby="tr-nw-h">
+<div class="tr-in tr-nwin">
+<div><h2 id="tr-nw-h" class="hd tr-nwt">Get Tuesday<br>in your inbox<span style="color: var(--dot)">.</span></h2><p class="tr-nwp">One email when there’s something worth reading. Sometimes even on a Tuesday.</p></div>
+<div class="tr-nwbox">
+<sc-if value="{{ tNotDone }}" hint-placeholder-val="{{ true }}"><label for="tr-mail" class="tr-nwl">Your email</label><div class="tr-nwrow"><input id="tr-mail" type="email" autocomplete="email" placeholder="you@yourbusiness.com" value="{{ tMail }}" onInput="{{ onMail }}"><button type="button" class="btn tr-nwb" onClick="{{ subscribe }}">Subscribe</button></div><p class="tr-nwf">{{ tMailMsg }}</p></sc-if>
+<sc-if value="{{ tDone }}" hint-placeholder-val="{{ false }}"><p class="hd tr-nwok">You’re in. See you Tuesday-ish.</p><p class="tr-nwf">Unsubscribe anytime.</p></sc-if>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="ft sh" style="z-index: 8" aria-label="Site footer">
+<div style="max-width: 1440px; margin: 0 auto; padding: 88px 40px 48px; box-sizing: border-box">
+<div class="ft-grid">
+<div><a href="index.html" class="hd" aria-label="Hetly home" style="font-weight: 800; font-size: 56px; letter-spacing: -0.045em; line-height: 1; color: #FFFFFF">hetly<span style="color: #FF7A5C">.</span></a><p style="margin: 18px 0 0; max-width: 300px; font-size: 17px; line-height: 1.5; color: #B9C1DB">Do more with what you know.</p></div>
+<div><h3 class="ft-h">Product</h3><ul class="ft-ul"><li><a href="#">Plan &amp; Manage</a></li><li><a href="#">Sell Services</a></li><li><a href="#">Create Training</a></li><li><a href="#">Get Paid</a></li><li><a href="#">Features</a></li><li><a href="#">Solutions</a></li></ul></div>
+<div><h3 class="ft-h">Explore</h3><ul class="ft-ul"><li><a href="explore.html">Explore all</a></li></ul></div>
+<div><h3 class="ft-h">Pricing</h3><ul class="ft-ul"><li><a href="index.html">Pricing</a></li></ul></div>
+<div><h3 class="ft-h">Company</h3><ul class="ft-ul"><li><a href="#">Contact</a></li><li><a href="#">Help Center</a></li></ul></div>
+</div>
+<div class="ft-legal">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px"><span>© 2026 Hetly. All rights reserved.</span><span style="display: flex; flex-wrap: wrap; gap: 8px 28px"><a href="#">Terms</a><a href="#">Privacy</a><a href="#">Cookie settings</a></span></div>
+<p style="margin: 22px 0 0; max-width: 940px; font-size: 14px; line-height: 1.6; color: #A9B2CC">*On eligible paid plans, Hetly charges no platform commissions or platform service fees on independently sourced client work. Separate fees apply to Hetly Expert services. Standard payment-processing and other applicable fees may apply.</p>
+<p style="margin: 10px 0 0; font-size: 14px; color: #A9B2CC">Morrow Studio, Alder &amp; Co. and the Experts, figures and quotes shown are fictional and for illustration. Hetly doesn’t give financial, legal, tax or other professional advice. Hetly AI can make mistakes, so review everything. Custom agreements follow their own terms.</p>
+</div>
+</div>
+</footer>
+
+<!-- EXPLORE MODAL -->
+<sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 24px">
+<button type="button" aria-label="Close" onClick="{{ closeModal }}" style="position: absolute; inset: 0; border: 0; background: rgba(16,26,58,.55); cursor: pointer"></button>
+<div class="ex-dlg" role="dialog" aria-modal="true" aria-labelledby="ex-mt" style="position: relative; width: 100%; max-width: 980px; max-height: calc(100vh - 48px); overflow: auto; display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr); border-radius: 28px; border: 1.5px solid var(--ink); background: var(--card); color: var(--ink)">
+<div class="ex-dimg" style="background: var(--sky); min-height: 100%">
+<sc-if value="{{ m.hasImg }}" hint-placeholder-val="{{ true }}">
+<img src="{{ m.img }}" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover">
+</sc-if>
+<sc-if value="{{ m.noImg }}" hint-placeholder-val="{{ false }}">
+<div class="hd" style="height: 100%; min-height: 320px; display: flex; align-items: flex-end; padding: 32px; box-sizing: border-box; font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -0.035em; color: #101A3A">{{ m.cat }}<span style="color: var(--dot)">.</span></div>
+</sc-if>
+</div>
+<div style="padding: 36px 40px 40px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<span style="font-size: 14px; font-weight: 600; color: var(--mut)">{{ m.cat }} · {{ m.access }}</span>
+<button type="button" class="ex-x" aria-label="Close" onClick="{{ closeModal }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<h3 id="ex-mt" class="hd" style="margin: 0; font-weight: 800; font-size: 40px; line-height: 1.04; letter-spacing: -0.035em">{{ m.title }}<span style="color: var(--dot)">.</span></h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: var(--mut)">{{ m.desc }}</p>
+<div>
+<div style="font-weight: 700; font-size: 15px; margin-bottom: 10px">{{ m.listTitle }}</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ m.list }}" as="li" hint-placeholder-count="3">
+<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.45"><span aria-hidden="true" style="flex: none; width: 7px; height: 7px; margin-top: 8px; border-radius: 999px; background: var(--ink)"></span><span>{{ li.t }}</span></li>
+</sc-for>
+</ul>
+</div>
+<sc-if value="{{ m.hasPrompt }}" hint-placeholder-val="{{ false }}">
+<div>
+<div style="font-weight: 700; font-size: 15px; margin-bottom: 8px">Starter prompt <span style="font-weight: 500; color: var(--mut)">· you can edit this before anything is made</span></div>
+<div style="border: 1.5px solid var(--ln); border-radius: 16px; padding: 14px 16px; font-size: 16px; line-height: 1.5">{{ m.prompt }}</div>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 4px">
+<a href="#" class="ex-cta">{{ m.cta }}</a>
+<button type="button" onClick="{{ closeModal }}" style="background: none; border: 0; padding: 6px 0; font: 600 16px Inter, system-ui, sans-serif; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer">Keep exploring</button>
+</div>
+<p style="margin: 0; border-top: 1.5px solid var(--ln); padding-top: 14px; font-size: 14px; line-height: 1.5; color: var(--mut)">{{ m.note }}</p>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- TUESDAY READER -->
+<sc-if value="{{ tReaderOpen }}" hint-placeholder-val="{{ false }}">
+<div class="tr-rwrap"><button type="button" class="tr-rscrim" aria-label="Close story" onClick="{{ closeStory }}"></button>
+<article class="tr-reader" role="dialog" aria-modal="true" aria-labelledby="tr-rt">
+<div class="tr-rbar"><span class="hd">Tuesday<span style="color: var(--dot)">.</span></span><button type="button" class="tr-rx" aria-label="Close story" onClick="{{ closeStory }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<sc-if value="{{ r.hasImg }}" hint-placeholder-val="{{ false }}"><img class="tr-rimg" src="{{ r.img }}" alt=""></sc-if>
+<sc-if value="{{ r.noImg }}" hint-placeholder-val="{{ true }}"><span class="{{ r.rac }}" style="{{ r.pal }}" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i></span></sc-if>
+<div class="tr-rbody">
+<span class="tr-kick">{{ r.cat }} · {{ r.type }}</span>
+<h2 id="tr-rt" class="tr-serif tr-rtt">{{ r.title }}</h2>
+<p class="tr-rdek">{{ r.dek }}</p>
+<span class="tr-by"><span class="tr-av" aria-hidden="true">{{ r.ini }}</span><span><b>{{ r.author }}</b> · {{ r.min }} min read</span></span>
+<sc-for list="{{ r.secs }}" as="x" hint-placeholder-count="4"><h3 class="tr-serif tr-rh">{{ x.t }}</h3><span class="tr-rl" aria-hidden="true"><i></i><i></i><i></i></span></sc-for>
+<p class="tr-rnote">Example story. The full text comes from Blog Studio once it’s reviewed and published.</p>
+<button type="button" class="tr-rnext" onClick="{{ r.next }}"><span class="tr-kick">Next story</span><span class="tr-serif">{{ r.nextT }}</span></button>
+</div>
+</article>
+</div>
+</sc-if>
+<!-- HETLY AI SIDE PANEL -->
+<sc-if value="{{ aiPanel }}" hint-placeholder-val="{{ false }}"><div class="aip-wrap"><div class="aip-scrim" onClick="{{ closeAI }}"></div>
+<div class="aip" role="dialog" aria-modal="true" aria-labelledby="aip-h">
+<div class="aip-top"><span class="aip-brand"><span class="aip-star"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.7 5 2.5 6.8 7.5 7.5-5 .7-6.8 2.5-7.5 7.5-.7-5-2.5-6.8-7.5-7.5 5-.7 6.8-2.5 7.5-7.5z"></path></svg></span><span class="hd">Hetly AI</span></span><button type="button" class="aip-x" aria-label="Close Hetly AI" onClick="{{ closeAI }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg></button></div>
+<div class="aip-body">
+<div class="aip-hello"><span class="aip-orb" aria-hidden="true"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.7 5 2.5 6.8 7.5 7.5-5 .7-6.8 2.5-7.5 7.5-.7-5-2.5-6.8-7.5-7.5 5-.7 6.8-2.5 7.5-7.5z"></path></svg></span><h2 id="aip-h" class="hd aip-h">Where would you like to start?</h2><p class="aip-p">Turn your ideas, projects and to-do lists into actionable plans in minutes.</p></div>
+<div class="aip-bottom">
+<div class="aip-box"><label for="aip-in" class="h1-sr">Describe what you want to get done</label><textarea id="aip-in" rows="2" value="{{ aiText }}" onInput="{{ onAIInput }}" placeholder="Start with a goal, project or idea...">{{ aiText }}</textarea><div class="aip-send-row"><button type="button" class="aip-send" aria-label="Send" disabled="{{ aiDisabled }}" style="{{ aiSendS }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button></div></div>
+<div class="aip-pills"><sc-for list="{{ aiPills }}" as="p" hint-placeholder-count="3"><button type="button" class="aip-pill" onClick="{{ p.pick }}">{{ p.label }}</button></sc-for></div>
+<div class="aip-foot"><span>Hetly AI can make mistakes. Drafts only. You review everything.</span><button type="button" class="aip-info" aria-label="About Hetly AI" aria-expanded="{{ aiInfoX }}" onClick="{{ toggleAIInfo }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg></button>
+<sc-if value="{{ aiInfo }}" hint-placeholder-val="{{ false }}"><div class="aip-pop"><a href="#" class="aip-l"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>Terms of Use</a><a href="#" class="aip-l"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>Privacy Policy</a></div></sc-if></div>
+</div>
+</div>
+</div></div></sc-if>
+</div>
+</template>
+<script src="js/morphdom.js"></script>
+<script src="js/runtime.js"></script>
+<script src="js/tuesday-component.js"></script>
+</body>
+</html>
