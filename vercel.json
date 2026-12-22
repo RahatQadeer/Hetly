@@ -1,0 +1,5 @@
+{
+  "installCommand": "echo \"No dependencies to install\"",
+  "buildCommand": "rm -rf dist && mkdir -p dist && cp index.html explore.html tuesday.html styles.css explore.css tuesday.css dist/ && cp -r js assets dist/",
+  "outputDirectory": "dist"
+}
