@@ -947,6 +947,49 @@ html:has(.hx-dark),html:has(.hx-dark) body{background:#0C1330}
 .exc-vis:has(.ev-img) .ev-lines,.exc-vis:has(.ev-img) .ev-dots,.exc-vis:has(.ev-img) .ev-plan{display:none}
 .exc-t{min-height:2.3em}
 
+/* ===== Explore · switchable carousel / grid (home) ===== */
+.exx-car{position:relative;margin:28px auto 0}
+.exx-car.is-car{max-width:520px}
+.exx-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;padding:10px 4px 14px}
+.exx-track::-webkit-scrollbar{display:none}
+.exx-car .exc{flex:0 0 100%;scroll-snap-align:center;min-width:0;border-radius:28px;box-shadow:0 30px 60px -40px rgba(12,19,48,.55)}
+/* Image fills the card — cover, no blank letterbox bars */
+.exx-car .exc-vis,.exx-car .exc-vis:has(.ev-img){height:auto;aspect-ratio:3/2;margin:9px 9px 0;border-radius:22px}
+.exx-car .ev-img{object-fit:cover;object-position:center}
+.exx-car .exc-vis:has(.ev-img) .ev-art,.exx-car .exc-vis:has(.ev-img) .ev-learn,.exx-car .exc-vis:has(.ev-img) .ev-tool,.exx-car .exc-vis:has(.ev-img) .ev-pill,.exx-car .exc-vis:has(.ev-img) .ev-chip{display:none}
+.exx-car .exc-tx{padding:18px 22px 24px}
+
+/* Nav arrows (carousel only) */
+/* Vertically centred on the full card height */
+.exx-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:4;display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 10px 22px -14px rgba(12,19,48,.45);transition:transform .18s ease,background .18s ease,color .18s ease}
+.exx-nav:hover{transform:translateY(-50%) scale(1.08);background:var(--ink);color:var(--bg)}
+.exx-nav:active{transform:translateY(-50%) scale(.95)}
+.exx-prev{left:-74px}
+.exx-next{right:-74px}
+.exx-car.is-car .exc:hover{transform:none}
+
+/* Elegant scroll-driven focus: centered card pops, neighbours recede */
+@supports (animation-timeline: view(inline)){
+  .exx-car.is-car .exc{animation:exFocus linear both;animation-timeline:view(inline);animation-range:entry 8% exit 92%}
+  @keyframes exFocus{0%{opacity:.25;transform:scale(.84)}46%,54%{opacity:1;transform:scale(1)}100%{opacity:.25;transform:scale(.84)}}
+}
+
+/* All-cards (grid) mode — the familiar layout */
+.exx-car.is-all{max-width:1240px}
+.exx-car.is-all .exx-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;overflow:visible;scroll-snap-type:none;padding:4px}
+.exx-car.is-all .exc{flex:initial;animation:exIn .5s ease}
+.exx-car.is-all .exx-nav{display:none}
+@keyframes exIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* View toggle button */
+.exx-view{display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:0 24px;border-radius:999px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:700 16px Inter,system-ui,sans-serif;cursor:pointer;transition:background .18s ease,color .18s ease}
+.exx-view:hover{background:var(--ink);color:var(--bg)}
+
+@media (max-width:1000px){.exx-car.is-all .exx-track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.exx-car.is-all .exx-track{grid-template-columns:1fr}}
+@media (max-width:620px){.exx-car.is-car{max-width:none}.exx-nav{width:44px;height:44px;background:rgba(255,255,255,.92);backdrop-filter:blur(4px)}.hx-dark .exx-nav{background:rgba(20,28,56,.85)}.exx-prev{left:6px}.exx-next{right:6px}}
+@media (prefers-reduced-motion: reduce){.exx-track{scroll-behavior:auto}.exx-nav{transition:none}.exx-car.is-car .exc{animation:none}.exx-car.is-all .exc{animation:none}}
+
 .aw-tr{display:inline-flex;align-items:center;gap:14px}
 .aw-try{margin-left:0;min-height:36px}
 .ev-h{font-size:17px;white-space:nowrap;display:flex!important;align-items:center;justify-content:center}

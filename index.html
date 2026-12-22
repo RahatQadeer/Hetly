@@ -280,7 +280,9 @@
 <button type="button" class="exx-clr" onClick="{{ exClear }}">Clear filters</button>
 </div></sc-if></div>
 </div>
-<div class="exx-grid">
+<div class="exx-car {{ exViewCls }}">
+<button type="button" class="exx-nav exx-prev" aria-label="Previous" onClick="{{ exCarPrev }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<div class="exx-track" id="exx-track">
 <sc-for list="{{ exCards }}" as="x" hint-placeholder-count="6"><button type="button" class="exc" onClick="{{ x.open }}">
 <span class="exc-vis" style="{{ x.bg }}"><sc-if value="{{ x.hasImg }}" hint-placeholder-val="{{ false }}"><img class="ev-img" src="{{ x.img }}" alt=""></sc-if>
 <sc-if value="{{ x.isArt }}" hint-placeholder-val="{{ true }}"><span class="ev-art"><span class="ev-topic hd">{{ x.topic }}</span><span class="ev-lines" aria-hidden="true"><i></i><i></i><i></i></span><span class="ev-pill">{{ x.meta }}</span></span></sc-if>
@@ -292,9 +294,11 @@
 </span>
 <span class="exc-tx"><span class="exc-k"><b>{{ x.kindL }}</b>{{ x.acc }}</span><span class="hd exc-t">{{ x.title }}</span><span class="exc-l">{{ x.line }}</span></span>
 </button></sc-for>
-<sc-if value="{{ exEmpty }}" hint-placeholder-val="{{ false }}"><div class="exx-empty"><b class="hd">Nothing for “{{ exQ }}” yet.</b><span>Try a shorter word, or let Hetly AI build you a plan.</span><button type="button" class="btn exx-btn" onClick="{{ exAsk }}">Plan it with Hetly AI</button></div></sc-if>
 </div>
-<div class="exx-foot"><sc-if value="{{ exHasMore }}" hint-placeholder-val="{{ true }}"><button type="button" class="exx-more" onClick="{{ exMoreTog }}">{{ exMoreL }}</button></sc-if><a href="explore.html" class="exx-all">Explore everything <span aria-hidden="true">→</span></a></div>
+<button type="button" class="exx-nav exx-next" aria-label="Next" onClick="{{ exCarNext }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+<sc-if value="{{ exEmpty }}" hint-placeholder-val="{{ false }}"><div class="exx-empty"><b class="hd">Nothing for “{{ exQ }}” yet.</b><span>Try a shorter word, or let Hetly AI build you a plan.</span><button type="button" class="btn exx-btn" onClick="{{ exAsk }}">Plan it with Hetly AI</button></div></sc-if>
+<div class="exx-foot"><button type="button" class="exx-view" onClick="{{ exViewTog }}"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.5"></rect><rect x="14" y="4" width="7" height="16" rx="1.5"></rect></svg>{{ exViewL }}</button><a href="explore.html" class="exx-all">Explore everything <span aria-hidden="true">→</span></a></div>
 </div>
 </section>
 
