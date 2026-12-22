@@ -27,7 +27,7 @@
 <sc-if value="{{ tuesdayOpen }}" hint-placeholder-val="{{ false }}">
 <div class="drop" style="position: absolute; z-index: 40; top: 58px; left: -8px; width: 400px; padding: 12px; border-radius: 24px; background: var(--card); border: 1.5px solid var(--ink); box-shadow: 0 30px 60px -28px rgba(16,26,58,.55)">
 <div style="position: relative; border-radius: 16px; overflow: hidden; background: var(--bg); border: 1.5px solid var(--ink)">
-<img src="assets/a62ad751ee7359b700368aa101cf1632.jpg" alt="" style="width: 100%; height: 150px; display: block; object-fit: cover; object-position: 50% 30%">
+<span class="img-slot img-slot-nav"><img src="assets/a62ad751ee7359b700368aa101cf1632.jpg" alt="" style="width: 100%; height: 150px; display: block; object-fit: cover; object-position: 50% 30%"></span>
 <div style="padding: 14px 16px 16px">
 <div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mut); font-weight: 600">Latest from Tuesday</div>
 <div style="margin-top: 8px; font-family: Georgia, 'Times New Roman', serif; font-size: 22px; line-height: 1.18">How a studio of one gets paid on time</div>
@@ -99,7 +99,7 @@
 <!-- HERO -->
 <section class="h1-hero sh" style="z-index: 1" aria-labelledby="h1-h">
 <div class="h1-in">
-<p class="h1-know "><span class="h1-faces" aria-hidden="true"><img src="assets/1cb099c277bfeeae256d08defa0cadd1.jpg" alt="" class="h1-face"><img src="assets/7b7d3e43a3cd674274504433cbf48bff.jpg" alt="" class="h1-face"><img src="assets/8c9df735923f3d1812c8a4c4b0722287.jpg" alt="" class="h1-face"></span><span class="h1-sr">For people who know marketing, consulting, design, coaching, training and their stuff.</span><span aria-hidden="true">For people who know <span class="h1-slot"><sc-for list="{{ words }}" as="w" hint-placeholder-count="6"><span class="h1-w" style="{{ w.s }}">{{ w.t }}</span></sc-for></span></span></p>
+<p class="h1-know "><span class="h1-faces" aria-hidden="true"><span class="img-slot img-slot-face"><img src="assets/1cb099c277bfeeae256d08defa0cadd1.jpg" alt="" class="h1-face"></span><span class="img-slot img-slot-face"><img src="assets/7b7d3e43a3cd674274504433cbf48bff.jpg" alt="" class="h1-face"></span><span class="img-slot img-slot-face"><img src="assets/8c9df735923f3d1812c8a4c4b0722287.jpg" alt="" class="h1-face"></span></span><span class="h1-sr">For people who know marketing, consulting, design, coaching, training and their stuff.</span><span aria-hidden="true">For people who know <span class="h1-slot"><sc-for list="{{ words }}" as="w" hint-placeholder-count="6"><span class="h1-w" style="{{ w.s }}">{{ w.t }}</span></sc-for></span></span></p>
 <h1 id="h1-h" class="hd h1-title">Do more with<br>what you know<span class="land" style="color: var(--dot)">.</span></h1>
 <p class="h1-sub">Showcase your expertise, manage your clients and grow your <span style="white-space:nowrap">business—all</span> in one place.</p>
 <div style="margin-top: 36px; display: flex; align-items: center; justify-content: center; gap: 26px; flex-wrap: wrap">
@@ -125,7 +125,7 @@
 <h3 id="sc-t0" class="hd sc-h">Show off what you do.</h3>
 <p class="sc-p">Create a professional Service Page and a Digital Service Card that you can share with potential clients.</p>
 </div>
-<div class="sc-vis"><span class="ex-tag">Example</span><span class="sc-wink"><i aria-hidden="true"></i>Set it up in minutes, not months.</span><img src="assets/c21a8e04f1a83ad8fa8a8cdbc555c487.jpg" alt="Morrow Studio’s Service Page" class="sc-img"></div>
+<div class="sc-vis"><span class="ex-tag">Example</span><span class="sc-wink"><i aria-hidden="true"></i>Set it up in minutes, not months.</span><span class="img-slot img-slot-sc"><img src="assets/c21a8e04f1a83ad8fa8a8cdbc555c487.jpg" alt="Morrow Studio’s Service Page" class="sc-img"></span></div>
 </article>
 <div class="sc-anc" id="st-1" aria-hidden="true"></div>
 <article class="sc-card" style="top: 132px; --c: var(--c2); --cs: var(--c2s)" aria-labelledby="sc-t1">
@@ -134,7 +134,7 @@
 <h3 id="sc-t1" class="hd sc-h">Give clients their own space.</h3>
 <p class="sc-p">Give clients a private portal for shared messages, files, approvals and project updates.</p>
 </div>
-<div class="sc-vis"><span class="ex-tag">Example</span><span class="sc-wink"><i aria-hidden="true"></i>Each client sees their stuff. Nobody else’s.</span><img src="assets/72985201adf64c3cecec2f866694780b.jpg" alt="A private client workspace" class="sc-img"></div>
+<div class="sc-vis"><span class="ex-tag">Example</span><span class="sc-wink"><i aria-hidden="true"></i>Each client sees their stuff. Nobody else’s.</span><span class="img-slot img-slot-sc"><img src="assets/72985201adf64c3cecec2f866694780b.jpg" alt="A private client workspace" class="sc-img"></span></div>
 </article>
 <div class="sc-anc" id="st-2" aria-hidden="true"></div>
 <article class="sc-card" style="top: 146px; --c: var(--c3); --cs: var(--c3s)" aria-labelledby="sc-t2">
@@ -162,7 +162,7 @@
 <p class="sc-p">Use Hetly AI to create courses, training and assessments, then assign learning and track your team’s progress.</p>
 <p class="sc-note">Available on Professional &amp; Teams plans.</p>
 </div>
-<div class="sc-vis sc-vis-rel"><span class="ex-tag">Example</span><span class="sc-wink"><i aria-hidden="true"></i>Teach it once. Not every day.</span><span class="sc-aitag"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.7 5 2.5 6.8 7.5 7.5-5 .7-6.8 2.5-7.5 7.5-.7-5-2.5-6.8-7.5-7.5 5-.7 6.8-2.5 7.5-7.5z"></path></svg>Drafted with Hetly AI</span><img src="assets/0b4dadc52b90b0d6fc320baa4c759b32.jpg" alt="A course with lessons and a quiz" class="sc-img"></div>
+<div class="sc-vis sc-vis-rel"><span class="ex-tag">Example</span><span class="sc-wink"><i aria-hidden="true"></i>Teach it once. Not every day.</span><span class="sc-aitag"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.7 5 2.5 6.8 7.5 7.5-5 .7-6.8 2.5-7.5 7.5-.7-5-2.5-6.8-7.5-7.5 5-.7 6.8-2.5 7.5-7.5z"></path></svg>Drafted with Hetly AI</span><span class="img-slot img-slot-sc"><img src="assets/0b4dadc52b90b0d6fc320baa4c759b32.jpg" alt="A course with lessons and a quiz" class="sc-img"></span></div>
 </article>
 <div class="sc-anc" id="st-4" aria-hidden="true"></div>
 <article class="sc-card" style="top: 174px; --c: var(--c5); --cs: var(--c5s)" aria-labelledby="sc-t4">
@@ -171,7 +171,7 @@
 <h3 id="sc-t4" class="hd sc-h">Good work deserves to get paid.</h3>
 <p class="sc-p">Share quotes and agreements, collect eSignatures, send invoices and accept payments in one place.</p>
 </div>
-<div class="sc-vis"><span class="ex-tag">Example</span><span class="sc-wink"><i aria-hidden="true"></i>Work done. Invoice sent. All in one place.</span><img src="assets/359e03d7fdeb51e6b4faf74334b3af05.jpg" alt="A paid invoice" class="sc-img"></div>
+<div class="sc-vis"><span class="ex-tag">Example</span><span class="sc-wink"><i aria-hidden="true"></i>Work done. Invoice sent. All in one place.</span><span class="img-slot img-slot-sc"><img src="assets/359e03d7fdeb51e6b4faf74334b3af05.jpg" alt="A paid invoice" class="sc-img"></span></div>
 </article>
 
 
@@ -320,7 +320,7 @@
 <div class="fq1-side">
 <h2 id="fq1-h" class="hd fq1-t">Before you dive in.</h2>
 <p class="sec-p" style="margin: 18px 0 0">The questions we hear most, answered plainly.</p>
-<div class="fq1-human"><img src="assets/7b7d3e43a3cd674274504433cbf48bff.jpg" alt=""><div><b class="hd">Still curious?</b><span>A real person on our team will get back to you.</span><a href="#">Contact us →</a></div></div>
+<div class="fq1-human"><span class="img-slot img-slot-fq"><img src="assets/7b7d3e43a3cd674274504433cbf48bff.jpg" alt=""></span><div><b class="hd">Still curious?</b><span>A real person on our team will get back to you.</span><a href="#">Contact us →</a></div></div>
 </div>
 <div class="fq-list">
 <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="7">
@@ -338,7 +338,7 @@
 <section class="cl2 sh" style="z-index: 9" aria-labelledby="cl2-h">
 <span class="cl2-ring r1" aria-hidden="true"></span><span class="cl2-ring r2" aria-hidden="true"></span>
 <div class="cl2-in">
-<div class="cl2-faces" aria-hidden="true"><img src="assets/7b7d3e43a3cd674274504433cbf48bff.jpg" alt=""><img src="assets/8c9df735923f3d1812c8a4c4b0722287.jpg" alt=""><img src="assets/7070d2d188cba1ddb5fabc0990a3a3c1.jpg" alt=""><img src="assets/1cb099c277bfeeae256d08defa0cadd1.jpg" alt=""><img src="assets/96559c9aeb096d05499eb8aec939bc8f.jpg" alt=""></div>
+<div class="cl2-faces" aria-hidden="true"><span class="img-slot img-slot-face"><img src="assets/7b7d3e43a3cd674274504433cbf48bff.jpg" alt=""></span><span class="img-slot img-slot-face"><img src="assets/8c9df735923f3d1812c8a4c4b0722287.jpg" alt=""></span><span class="img-slot img-slot-face"><img src="assets/7070d2d188cba1ddb5fabc0990a3a3c1.jpg" alt=""></span><span class="img-slot img-slot-face"><img src="assets/1cb099c277bfeeae256d08defa0cadd1.jpg" alt=""></span><span class="img-slot img-slot-face"><img src="assets/96559c9aeb096d05499eb8aec939bc8f.jpg" alt=""></span></div>
 <h2 id="cl2-h" class="hd cl2-t">Ready when<br>you are<span style="color: #101A3A">.</span></h2>
 <p class="cl2-p">Do what you do best. We’ll help you handle the rest.</p>
 <div class="cl2-cta"><a href="#" class="cl2-btn">Get started free</a><a href="#" class="cl2-link">Take a tour →</a></div>

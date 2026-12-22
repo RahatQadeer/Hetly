@@ -27,7 +27,7 @@
 <sc-if value="{{ tuesdayOpen }}" hint-placeholder-val="{{ false }}">
 <div class="drop" style="position: absolute; z-index: 40; top: 58px; left: -8px; width: 400px; padding: 12px; border-radius: 24px; background: var(--card); border: 1.5px solid var(--ink); box-shadow: 0 30px 60px -28px rgba(16,26,58,.55)">
 <div style="position: relative; border-radius: 16px; overflow: hidden; background: var(--bg); border: 1.5px solid var(--ink)">
-<img src="assets/a62ad751ee7359b700368aa101cf1632.jpg" alt="" style="width: 100%; height: 150px; display: block; object-fit: cover; object-position: 50% 30%">
+<span class="img-slot img-slot-nav"><img src="assets/a62ad751ee7359b700368aa101cf1632.jpg" alt="" style="width: 100%; height: 150px; display: block; object-fit: cover; object-position: 50% 30%"></span>
 <div style="padding: 14px 16px 16px">
 <div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--mut); font-weight: 600">Latest from Tuesday</div>
 <div style="margin-top: 8px; font-family: Georgia, 'Times New Roman', serif; font-size: 22px; line-height: 1.18">How a studio of one gets paid on time</div>
@@ -127,7 +127,7 @@
 <div class="tr-in">
 <div class="tr-head"><h2 id="tr-al-h" class="hd tr-h2">Also this week<span style="color: var(--dot)">.</span></h2><p class="tr-hp">Short, useful and worth your coffee.</p></div>
 <div class="tr-g3">
-<sc-for list="{{ also }}" as="s" hint-placeholder-count="3"><button type="button" class="tr-card" onClick="{{ s.open }}"><span class="{{ s.ac }}" style="{{ s.pal }}" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i></span><span class="tr-kick">{{ s.cat }} · {{ s.type }}</span><span class="tr-serif tr-ct">{{ s.title }}</span><span class="tr-cd">{{ s.dek }}</span><span class="tr-by"><span class="tr-av" aria-hidden="true">{{ s.ini }}</span><span><b>{{ s.author }}</b> · {{ s.min }} min read</span></span></button></sc-for>
+<sc-for list="{{ also }}" as="s" hint-placeholder-count="3"><button type="button" class="tr-card" onClick="{{ s.open }}"><span class="{{ s.ac }}" style="{{ s.pal }}" aria-hidden="true"><sc-if value="{{ s.hasImg }}" hint-placeholder-val="{{ false }}"><img class="tr-cimg" src="{{ s.img }}" alt=""></sc-if><sc-if value="{{ s.noImg }}" hint-placeholder-val="{{ true }}"><i class="t1"></i><i class="t2"></i><i class="t3"></i></sc-if></span><span class="tr-kick">{{ s.cat }} · {{ s.type }}</span><span class="tr-serif tr-ct">{{ s.title }}</span><span class="tr-cd">{{ s.dek }}</span><span class="tr-by"><span class="tr-av" aria-hidden="true">{{ s.ini }}</span><span><b>{{ s.author }}</b> · {{ s.min }} min read</span></span></button></sc-for>
 </div>
 </div>
 </section>
@@ -162,7 +162,7 @@
 <div class="tr-head"><div><p class="tr-k">Every story</p><h2 id="tr-lt-h" class="hd tr-h2">Latest<span style="color: var(--dot)">.</span></h2></div><p class="tr-hp" aria-live="polite">{{ tCount }}</p></div>
 <div class="tr-chips" role="group" aria-label="Sections"><sc-for list="{{ tChips }}" as="c" hint-placeholder-count="8"><button type="button" class="tr-chip" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}">{{ c.t }}</button></sc-for></div>
 <div class="tr-g3 tr-lg">
-<sc-for list="{{ latest }}" as="s" hint-placeholder-count="6"><button type="button" class="tr-card" onClick="{{ s.open }}"><span class="{{ s.ac }}" style="{{ s.pal }}" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i></span><span class="tr-kick">{{ s.cat }} · {{ s.type }}</span><span class="tr-serif tr-ct">{{ s.title }}</span><span class="tr-cd">{{ s.dek }}</span><span class="tr-by"><span class="tr-av" aria-hidden="true">{{ s.ini }}</span><span><b>{{ s.author }}</b> · {{ s.min }} min read</span></span></button></sc-for>
+<sc-for list="{{ latest }}" as="s" hint-placeholder-count="6"><button type="button" class="tr-card" onClick="{{ s.open }}"><span class="{{ s.ac }}" style="{{ s.pal }}" aria-hidden="true"><sc-if value="{{ s.hasImg }}" hint-placeholder-val="{{ false }}"><img class="tr-cimg" src="{{ s.img }}" alt=""></sc-if><sc-if value="{{ s.noImg }}" hint-placeholder-val="{{ true }}"><i class="t1"></i><i class="t2"></i><i class="t3"></i></sc-if></span><span class="tr-kick">{{ s.cat }} · {{ s.type }}</span><span class="tr-serif tr-ct">{{ s.title }}</span><span class="tr-cd">{{ s.dek }}</span><span class="tr-by"><span class="tr-av" aria-hidden="true">{{ s.ini }}</span><span><b>{{ s.author }}</b> · {{ s.min }} min read</span></span></button></sc-for>
 </div>
 <div class="tr-more"><sc-if value="{{ tHasMore }}" hint-placeholder-val="{{ true }}"><button type="button" class="exx-more" onClick="{{ tMoreTog }}">{{ tMoreL }}</button></sc-if></div>
 <p class="tr-note">Example stories, authors and read times, drafted in Blog Studio.</p>
@@ -247,7 +247,7 @@
 <div class="tr-rwrap"><button type="button" class="tr-rscrim" aria-label="Close story" onClick="{{ closeStory }}"></button>
 <article class="tr-reader" role="dialog" aria-modal="true" aria-labelledby="tr-rt">
 <div class="tr-rbar"><span class="hd">Tuesday<span style="color: var(--dot)">.</span></span><button type="button" class="tr-rx" aria-label="Close story" onClick="{{ closeStory }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
-<sc-if value="{{ r.hasImg }}" hint-placeholder-val="{{ false }}"><img class="tr-rimg" src="{{ r.img }}" alt=""></sc-if>
+<sc-if value="{{ r.hasImg }}" hint-placeholder-val="{{ false }}"><span class="img-slot img-slot-read"><img class="tr-rimg" src="{{ r.img }}" alt=""></span></sc-if>
 <sc-if value="{{ r.noImg }}" hint-placeholder-val="{{ true }}"><span class="{{ r.rac }}" style="{{ r.pal }}" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i></span></sc-if>
 <div class="tr-rbody">
 <span class="tr-kick">{{ r.cat }} · {{ r.type }}</span>
