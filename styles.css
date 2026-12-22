@@ -944,7 +944,7 @@ html:has(.hx-dark),html:has(.hx-dark) body{background:#0C1330}
 
 .ev-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
 .exc-vis:has(.ev-img) .ev-art,.exc-vis:has(.ev-img) .ev-learn{background:linear-gradient(180deg,rgba(16,26,58,0) 40%,rgba(16,26,58,.55));color:#FFFFFF}
-.exc-vis:has(.ev-img) .ev-lines,.exc-vis:has(.ev-img) .ev-dots,.exc-vis:has(.ev-img) .ev-plan{display:none}
+.exc-vis:has(.ev-img) .ev-lines,.exc-vis:has(.ev-img) .ev-dots,.exc-vis:has(.ev-img) .ev-plan,.exc-vis:has(.ev-img) .ev-tool,.exc-vis:has(.ev-img) .ev-chip{display:none}
 .exc-t{min-height:2.3em}
 
 /* ===== Explore · switchable carousel / grid (home) ===== */
